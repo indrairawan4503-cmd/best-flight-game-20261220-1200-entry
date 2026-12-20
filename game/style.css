@@ -1,0 +1,57 @@
+/* Terraced Dawn — page frame. The game itself is one 1280x800 canvas,
+   scaled to fit the window while keeping its aspect. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #0a2018;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e8f3e4;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(1200px 600px at 78% 12%, rgba(246, 183, 60, 0.22), transparent 60%),
+    linear-gradient(180deg, #123528 0%, #0a2018 55%, #06150f 100%);
+}
+
+#stage {
+  width: min(100vw, 160vh);
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  background: #9fd0e8;
+  outline: none;
+  cursor: crosshair;
+}
+
+#game:focus-visible {
+  border-color: #ffd76a;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(255, 215, 106, 0.55);
+}
+
+#hint {
+  /* Controls live on the title screen; keep this for screen readers. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
